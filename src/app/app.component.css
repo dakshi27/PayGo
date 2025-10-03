@@ -1,0 +1,48 @@
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 5rem;
+  font-weight: bold;
+  color: #807474;
+  gap: 30px;
+  margin-top: 120px;
+  animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #979494;
+  }
+  to {
+    text-shadow: 0 0 20px #07193e;
+  }
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top left, #007bff, #6610f2);
+  color: white;
+}
+
+
+.pay, .go {
+  transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+}
+
+.split .pay {
+  transform: translateX(-150px);
+  opacity: 0;
+}
+
+.split .go {
+  transform: translateX(150px);
+  opacity: 0;
+}
+
+.payment-form {
+  margin-top: 50px;
+  text-align: center;
+}
+
+

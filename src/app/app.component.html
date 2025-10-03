@@ -1,0 +1,9 @@
+<div class="logo-container" *ngIf="showLogo">
+  <span class="pay" [@slideLeft]="animationState">Pay</span>
+  <span class="go" [@slideRight]="animationState">Go</span>
+</div>
+
+<div class="payment-form" *ngIf="!showLogo">
+  <app-payment-gateway></app-payment-gateway>
+</div>
+

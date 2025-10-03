@@ -1,0 +1,63 @@
+<h2>PayGo Payment Gateway</h2>
+
+<div *ngIf="!paymentSuccess; else successScreen">
+  <form [formGroup]="paymentForm" (ngSubmit)="submit()" novalidate>
+    <div class="form-group full-width">
+      <label>Name</label>
+      <input formControlName="name" />
+      <span *ngIf="paymentForm.get('name')?.invalid && paymentForm.get('name')?.touched">
+        Name is required.
+      </span>
+    </div>
+
+    <div class="form-group full-width">
+      <label>Email</label>
+      <input formControlName="email" />
+      <span *ngIf="paymentForm.get('email')?.invalid && paymentForm.get('email')?.touched">
+        Enter a valid email.
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label>Amount (₹)</label>
+      <input formControlName="amount" placeholder="e.g. 499.99" />
+      <span *ngIf="paymentForm.get('amount')?.invalid && paymentForm.get('amount')?.touched">
+        Enter a valid amount.
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label>Card Number</label>
+      <input formControlName="cardNumber" maxlength="16" />
+      <span *ngIf="paymentForm.get('cardNumber')?.invalid && paymentForm.get('cardNumber')?.touched">
+        Must be 16 digits.
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label>Expiry (MM/YY)</label>
+      <input formControlName="expiry" placeholder="MM/YY" />
+      <span *ngIf="paymentForm.get('expiry')?.invalid && paymentForm.get('expiry')?.touched">
+        Format must be MM/YY.
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label>CVV</label>
+      <input formControlName="cvv" maxlength="3" />
+      <span *ngIf="paymentForm.get('cvv')?.invalid && paymentForm.get('cvv')?.touched">
+        Must be 3 digits.
+      </span>
+    </div>
+
+    <button type="submit">Submit Payment</button>
+  </form>
+</div>
+
+<ng-template #successScreen>
+  <div style="text-align: center; padding: 40px;">
+    <h3 style="color: green;">✅ Successful payment transaction</h3>
+    <p style="font-size: 1.2rem;">Amount paid: ₹{{ paidAmount }}</p>
+    <p style="color: #555;">Thank you for using PayGo!</p>
+  </div>
+</ng-template>
